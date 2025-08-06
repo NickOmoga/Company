@@ -1,12 +1,36 @@
 import React from 'react';
-import styled from 'styled-components';
+import styled, { keyframes } from 'styled-components';
 import { Employee } from '../types';
+
+const fadeIn = keyframes`
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+`;
+
+const slideUp = keyframes`
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+`;
 
 const TableContainer = styled.div`
   background: white;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(34, 197, 94, 0.1);
   overflow: hidden;
+  border: 1px solid rgba(34, 197, 94, 0.1);
+  animation: ${fadeIn} 0.6s ease-out;
 `;
 
 const Table = styled.table`
@@ -15,55 +39,83 @@ const Table = styled.table`
 `;
 
 const TableHeader = styled.thead`
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
   color: white;
 `;
 
 const HeaderRow = styled.tr``;
 
 const HeaderCell = styled.th`
-  padding: 18px 16px;
+  padding: 20px 18px;
   text-align: left;
   font-weight: 600;
   font-size: 0.95rem;
   letter-spacing: 0.5px;
   text-transform: uppercase;
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.2);
+  }
 `;
 
 const TableBody = styled.tbody``;
 
 const BodyRow = styled.tr`
-  transition: background-color 0.2s ease;
-  border-bottom: 1px solid #f1f5f9;
+  transition: all 0.3s ease;
+  border-bottom: 1px solid #f0fdf4;
+  animation: ${slideUp} 0.4s ease-out;
+  animation-fill-mode: both;
 
   &:hover {
-    background-color: #f8fafc;
+    background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(34, 197, 94, 0.1);
   }
 
   &:last-child {
     border-bottom: none;
   }
+
+  ${Array.from({ length: 20 }, (_, i) => `
+    &:nth-child(${i + 1}) {
+      animation-delay: ${i * 0.05}s;
+    }
+  `).join('')}
 `;
 
 const BodyCell = styled.td`
-  padding: 16px;
+  padding: 18px;
   color: #374151;
   font-size: 0.95rem;
   vertical-align: middle;
 `;
 
 const Avatar = styled.div<{ bgColor?: string }>`
-  width: 40px;
-  height: 40px;
+  width: 45px;
+  height: 45px;
   border-radius: 50%;
-  background: ${props => props.bgColor || '#667eea'};
+  background: ${props => props.bgColor || '#22c55e'};
   color: white;
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 600;
   font-size: 1.1rem;
-  margin-right: 12px;
+  margin-right: 14px;
+  box-shadow: 0 4px 8px rgba(34, 197, 94, 0.2);
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 12px rgba(34, 197, 94, 0.3);
+  }
 `;
 
 const EmployeeInfo = styled.div`
@@ -76,22 +128,31 @@ const EmployeeDetails = styled.div``;
 const EmployeeName = styled.div`
   font-weight: 600;
   color: #1f2937;
-  margin-bottom: 2px;
+  margin-bottom: 4px;
+  font-size: 1rem;
 `;
 
-const EmployeeEmail = styled.div`
-  color: #6b7280;
+const EmployeeTitle = styled.div`
+  color: #22c55e;
   font-size: 0.85rem;
+  font-weight: 500;
 `;
 
-const Badge = styled.span<{ color?: string }>`
-  background: ${props => props.color || '#e5e7eb'};
-  color: ${props => props.color === '#fef3c7' ? '#92400e' : props.color === '#dcfce7' ? '#166534' : props.color === '#dbeafe' ? '#1e40af' : '#374151'};
-  padding: 4px 12px;
+const Badge = styled.span`
+  background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+  color: #166534;
+  padding: 6px 14px;
   border-radius: 20px;
   font-size: 0.8rem;
-  font-weight: 500;
+  font-weight: 600;
   text-transform: capitalize;
+  border: 1px solid rgba(34, 197, 94, 0.2);
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: linear-gradient(135deg, #bbf7d0 0%, #a7f3d0 100%);
+    transform: translateY(-1px);
+  }
 `;
 
 const ActionButtons = styled.div`
@@ -101,57 +162,62 @@ const ActionButtons = styled.div`
 
 const ActionButton = styled.button<{ variant?: 'view' | 'edit' | 'delete' }>`
   background: ${props => 
-    props.variant === 'delete' ? '#ef4444' :
-    props.variant === 'edit' ? '#f59e0b' :
-    '#3b82f6'
+    props.variant === 'delete' ? 'linear-gradient(135deg, #ef4444 0%, #dc2626 100%)' :
+    props.variant === 'edit' ? 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)' :
+    'linear-gradient(135deg, #22c55e 0%, #16a34a 100%)'
   };
   color: white;
   border: none;
-  padding: 6px 12px;
-  border-radius: 6px;
+  padding: 8px 12px;
+  border-radius: 8px;
   cursor: pointer;
   font-size: 0.8rem;
   font-weight: 500;
-  transition: all 0.2s ease;
+  transition: all 0.3s ease;
   display: flex;
   align-items: center;
   gap: 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 
   &:hover {
-    background: ${props => 
-      props.variant === 'delete' ? '#dc2626' :
-      props.variant === 'edit' ? '#d97706' :
-      '#2563eb'
-    };
-    transform: translateY(-1px);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  }
+
+  &:active {
+    transform: translateY(0);
   }
 `;
 
 const EmptyState = styled.div`
-  padding: 60px 20px;
+  padding: 80px 20px;
   text-align: center;
   color: #6b7280;
+  animation: ${fadeIn} 0.6s ease-out;
 `;
 
 const EmptyIcon = styled.div`
-  font-size: 3rem;
-  margin-bottom: 16px;
+  font-size: 4rem;
+  margin-bottom: 20px;
+  animation: ${fadeIn} 0.8s ease-out 0.2s both;
 `;
 
 const EmptyTitle = styled.h3`
-  margin: 0 0 8px 0;
+  margin: 0 0 12px 0;
   color: #374151;
-  font-size: 1.2rem;
+  font-size: 1.3rem;
   font-weight: 600;
+  animation: ${fadeIn} 0.8s ease-out 0.4s both;
 `;
 
 const EmptyText = styled.p`
   margin: 0;
-  font-size: 0.95rem;
+  font-size: 1rem;
+  animation: ${fadeIn} 0.8s ease-out 0.6s both;
 `;
 
-const SalaryCell = styled(BodyCell)`
-  font-weight: 600;
+const DateCell = styled(BodyCell)`
+  font-weight: 500;
   color: #059669;
 `;
 
@@ -168,35 +234,46 @@ const EmployeeTable: React.FC<EmployeeTableProps> = ({
   onEdit,
   onDelete,
 }) => {
-  const getAvatarColor = (name: string) => {
+  const getAvatarColor = (firstname: string, lastname: string) => {
     const colors = [
-      '#667eea', '#f093fb', '#4facfe', '#43e97b',
-      '#fa709a', '#ffecd2', '#a8edea', '#d299c2'
+      '#22c55e', '#10b981', '#059669', '#16a34a',
+      '#15803d', '#166534', '#14532d', '#065f46'
     ];
+    const name = `${firstname}${lastname}`;
     const index = name.charCodeAt(0) % colors.length;
     return colors[index];
   };
 
-  const getBadgeColor = (department: string) => {
-    const colorMap: { [key: string]: string } = {
-      'engineering': '#dcfce7',
-      'marketing': '#fef3c7',
-      'sales': '#dbeafe',
-      'hr': '#f3e8ff',
-      'finance': '#fecaca',
-      'operations': '#d1fae5',
-    };
-    return colorMap[department.toLowerCase()] || '#e5e7eb';
-  };
-
-  const formatSalary = (salary?: number) => {
-    if (!salary) return 'Not specified';
-    return `$${salary.toLocaleString()}`;
-  };
-
-  const formatDate = (dateString?: string) => {
+  const formatDate = (dateString: string) => {
     if (!dateString) return 'Not specified';
-    return new Date(dateString).toLocaleDateString();
+    try {
+      const date = new Date(dateString);
+      return date.toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric'
+      });
+    } catch {
+      return 'Invalid date';
+    }
+  };
+
+  const calculateAge = (dob: string) => {
+    if (!dob) return 'N/A';
+    try {
+      const birthDate = new Date(dob);
+      const today = new Date();
+      let age = today.getFullYear() - birthDate.getFullYear();
+      const monthDiff = today.getMonth() - birthDate.getMonth();
+      
+      if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+        age--;
+      }
+      
+      return `${age} years`;
+    } catch {
+      return 'N/A';
+    }
   };
 
   if (employees.length === 0) {
@@ -217,37 +294,35 @@ const EmployeeTable: React.FC<EmployeeTableProps> = ({
         <TableHeader>
           <HeaderRow>
             <HeaderCell>Employee</HeaderCell>
-            <HeaderCell>Position</HeaderCell>
-            <HeaderCell>Department</HeaderCell>
-            <HeaderCell>Phone</HeaderCell>
-            <HeaderCell>Salary</HeaderCell>
-            <HeaderCell>Hire Date</HeaderCell>
+            <HeaderCell>Title</HeaderCell>
+            <HeaderCell>Date of Birth</HeaderCell>
+            <HeaderCell>Age</HeaderCell>
             <HeaderCell>Actions</HeaderCell>
           </HeaderRow>
         </TableHeader>
         <TableBody>
-          {employees.map((employee) => (
+          {employees.map((employee, index) => (
             <BodyRow key={employee.id}>
               <BodyCell>
                 <EmployeeInfo>
-                  <Avatar bgColor={getAvatarColor(employee.name)}>
-                    {employee.name.split(' ').map(n => n[0]).join('').toUpperCase()}
+                  <Avatar bgColor={getAvatarColor(employee.firstname, employee.lastname)}>
+                    {`${employee.firstname[0]}${employee.lastname[0]}`.toUpperCase()}
                   </Avatar>
                   <EmployeeDetails>
-                    <EmployeeName>{employee.name}</EmployeeName>
-                    <EmployeeEmail>{employee.email}</EmployeeEmail>
+                    <EmployeeName>
+                      {employee.firstname} {employee.lastname}
+                    </EmployeeName>
+                    <EmployeeTitle>Employee ID: {employee.id}</EmployeeTitle>
                   </EmployeeDetails>
                 </EmployeeInfo>
               </BodyCell>
-              <BodyCell>{employee.position}</BodyCell>
               <BodyCell>
-                <Badge color={getBadgeColor(employee.department)}>
-                  {employee.department}
+                <Badge>
+                  {employee.title}
                 </Badge>
               </BodyCell>
-              <BodyCell>{employee.phone || 'Not provided'}</BodyCell>
-              <SalaryCell>{formatSalary(employee.salary)}</SalaryCell>
-              <BodyCell>{formatDate(employee.hireDate)}</BodyCell>
+              <DateCell>{formatDate(employee.dob)}</DateCell>
+              <BodyCell>{calculateAge(employee.dob)}</BodyCell>
               <BodyCell>
                 <ActionButtons>
                   <ActionButton variant="view" onClick={() => onView(employee.id)}>

@@ -6,14 +6,10 @@ export interface User {
 
 export interface Employee {
   id: string;
-  name: string;
-  email: string;
-  position: string;
-  department: string;
-  salary?: number;
-  phone?: string;
-  hireDate?: string;
-  avatar?: string;
+  firstname: string;
+  lastname: string;
+  dob: string;
+  title: string;
 }
 
 export interface AuthContextType {

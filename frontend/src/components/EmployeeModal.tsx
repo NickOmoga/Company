@@ -1,6 +1,28 @@
 import React, { useState, useEffect } from 'react';
-import styled from 'styled-components';
+import styled, { keyframes } from 'styled-components';
 import { Employee } from '../types';
+
+const fadeIn = keyframes`
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+`;
+
+const slideDown = keyframes`
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+`;
 
 const ModalOverlay = styled.div`
   position: fixed;
@@ -14,26 +36,43 @@ const ModalOverlay = styled.div`
   justify-content: center;
   z-index: 1000;
   padding: 20px;
+  animation: ${fadeIn} 0.3s ease-out;
 `;
 
 const ModalContent = styled.div`
   background: white;
-  border-radius: 15px;
+  border-radius: 20px;
   padding: 0;
   max-width: 600px;
   width: 100%;
   max-height: 90vh;
   overflow-y: auto;
   position: relative;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 25px 50px rgba(34, 197, 94, 0.2);
+  border: 1px solid rgba(34, 197, 94, 0.1);
+  animation: ${slideDown} 0.4s ease-out;
 `;
 
 const ModalHeader = styled.div<{ viewOnly?: boolean }>`
-  background: ${props => props.viewOnly ? '#f8fafc' : 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)'};
-  color: ${props => props.viewOnly ? '#374151' : 'white'};
+  background: ${props => props.viewOnly ? 
+    'linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%)' : 
+    'linear-gradient(135deg, #22c55e 0%, #16a34a 100%)'};
+  color: ${props => props.viewOnly ? '#166534' : 'white'};
   padding: 30px 40px;
-  border-radius: 15px 15px 0 0;
+  border-radius: 20px 20px 0 0;
   position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    right: 0;
+    height: 20px;
+    background: ${props => props.viewOnly ? 
+      'linear-gradient(to bottom, rgba(34, 197, 94, 0.05), transparent)' :
+      'linear-gradient(to bottom, rgba(34, 197, 94, 0.1), transparent)'};
+  }
 `;
 
 const ModalTitle = styled.h2`
@@ -48,13 +87,14 @@ const CloseButton = styled.button<{ viewOnly?: boolean }>`
   right: 25px;
   background: none;
   border: none;
-  font-size: 24px;
+  font-size: 28px;
   cursor: pointer;
   color: ${props => props.viewOnly ? '#6b7280' : 'rgba(255, 255, 255, 0.8)'};
-  transition: color 0.3s ease;
+  transition: all 0.3s ease;
   
   &:hover {
     color: ${props => props.viewOnly ? '#374151' : 'white'};
+    transform: scale(1.1) rotate(90deg);
   }
 `;
 
@@ -91,40 +131,46 @@ const Label = styled.label`
 `;
 
 const Input = styled.input<{ readOnly?: boolean }>`
-  padding: 12px 16px;
-  border: 2px solid ${props => props.readOnly ? '#e5e7eb' : '#e1e5e9'};
-  border-radius: 8px;
+  padding: 14px 18px;
+  border: 2px solid ${props => props.readOnly ? '#f0fdf4' : '#f0fdf4'};
+  border-radius: 12px;
   font-size: 1rem;
-  transition: border-color 0.3s ease;
+  transition: all 0.3s ease;
   background: ${props => props.readOnly ? '#f9fafb' : 'white'};
 
   &:focus {
     outline: none;
-    border-color: ${props => props.readOnly ? '#e5e7eb' : '#667eea'};
+    border-color: #22c55e;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+    transform: translateY(-1px);
   }
 
   &:disabled {
     background: #f9fafb;
     color: #6b7280;
+    border-color: #e5e7eb;
   }
 `;
 
 const Select = styled.select<{ readOnly?: boolean }>`
-  padding: 12px 16px;
-  border: 2px solid ${props => props.readOnly ? '#e5e7eb' : '#e1e5e9'};
-  border-radius: 8px;
+  padding: 14px 18px;
+  border: 2px solid ${props => props.readOnly ? '#f0fdf4' : '#f0fdf4'};
+  border-radius: 12px;
   font-size: 1rem;
-  transition: border-color 0.3s ease;
+  transition: all 0.3s ease;
   background: ${props => props.readOnly ? '#f9fafb' : 'white'};
 
   &:focus {
     outline: none;
-    border-color: ${props => props.readOnly ? '#e5e7eb' : '#667eea'};
+    border-color: #22c55e;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+    transform: translateY(-1px);
   }
 
   &:disabled {
     background: #f9fafb;
     color: #6b7280;
+    border-color: #e5e7eb;
   }
 `;
 
@@ -134,55 +180,73 @@ const ButtonGroup = styled.div`
   justify-content: flex-end;
   margin-top: 20px;
   padding-top: 20px;
-  border-top: 1px solid #e5e7eb;
+  border-top: 1px solid #f0fdf4;
 `;
 
 const Button = styled.button<{ variant?: 'primary' | 'secondary' }>`
-  background: ${props => props.variant === 'secondary' ? '#6b7280' : '#667eea'};
+  background: ${props => props.variant === 'secondary' ? 
+    'linear-gradient(135deg, #6b7280 0%, #4b5563 100%)' : 
+    'linear-gradient(135deg, #22c55e 0%, #16a34a 100%)'};
   color: white;
   border: none;
-  padding: 12px 24px;
-  border-radius: 8px;
+  padding: 14px 28px;
+  border-radius: 12px;
   cursor: pointer;
   font-weight: 500;
   transition: all 0.3s ease;
   font-size: 1rem;
+  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.2);
 
   &:hover {
-    background: ${props => props.variant === 'secondary' ? '#4b5563' : '#5a67d8'};
-    transform: translateY(-1px);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(34, 197, 94, 0.3);
   }
 
   &:disabled {
     background: #9ca3af;
     cursor: not-allowed;
     transform: none;
+    box-shadow: none;
+  }
+
+  &:active {
+    transform: translateY(0);
   }
 `;
 
 const ViewOnlyBadge = styled.div`
-  background: #e0e7ff;
-  color: #3730a3;
-  padding: 8px 16px;
-  border-radius: 20px;
+  background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+  color: #166534;
+  padding: 10px 18px;
+  border-radius: 25px;
   font-size: 0.85rem;
-  font-weight: 500;
+  font-weight: 600;
   display: inline-block;
   margin-bottom: 20px;
+  border: 1px solid rgba(34, 197, 94, 0.2);
+  animation: ${fadeIn} 0.6s ease-out;
 `;
 
 const Avatar = styled.div<{ bgColor?: string }>`
-  width: 80px;
-  height: 80px;
+  width: 90px;
+  height: 90px;
   border-radius: 50%;
-  background: ${props => props.bgColor || '#667eea'};
+  background: ${props => props.bgColor || '#22c55e'};
   color: white;
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 600;
-  font-size: 2rem;
+  font-size: 2.2rem;
   margin: 0 auto 20px;
+  box-shadow: 0 8px 16px rgba(34, 197, 94, 0.2);
+  transition: all 0.3s ease;
+  animation: ${fadeIn} 0.8s ease-out 0.2s both;
+
+  &:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 24px rgba(34, 197, 94, 0.3);
+  }
 `;
 
 interface EmployeeModalProps {
@@ -199,26 +263,20 @@ const EmployeeModal: React.FC<EmployeeModalProps> = ({
   viewOnly = false,
 }) => {
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    position: '',
-    department: '',
-    salary: '',
-    phone: '',
-    hireDate: '',
+    firstname: '',
+    lastname: '',
+    dob: '',
+    title: '',
   });
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (employee) {
       setFormData({
-        name: employee.name || '',
-        email: employee.email || '',
-        position: employee.position || '',
-        department: employee.department || '',
-        salary: employee.salary?.toString() || '',
-        phone: employee.phone || '',
-        hireDate: employee.hireDate ? employee.hireDate.split('T')[0] : '',
+        firstname: employee.firstname || '',
+        lastname: employee.lastname || '',
+        dob: employee.dob ? employee.dob.split('T')[0] : '',
+        title: employee.title || '',
       });
     }
   }, [employee]);
@@ -237,38 +295,45 @@ const EmployeeModal: React.FC<EmployeeModalProps> = ({
     setLoading(true);
     
     const employeeData = {
-      name: formData.name,
-      email: formData.email,
-      position: formData.position,
-      department: formData.department,
-      salary: formData.salary ? parseFloat(formData.salary) : undefined,
-      phone: formData.phone,
-      hireDate: formData.hireDate,
+      firstname: formData.firstname,
+      lastname: formData.lastname,
+      dob: formData.dob,
+      title: formData.title,
     };
 
     await onSave(employeeData);
     setLoading(false);
   };
 
-  const getAvatarColor = (name: string) => {
+  const getAvatarColor = (firstname: string, lastname: string) => {
     const colors = [
-      '#667eea', '#f093fb', '#4facfe', '#43e97b',
-      '#fa709a', '#ffecd2', '#a8edea', '#d299c2'
+      '#22c55e', '#10b981', '#059669', '#16a34a',
+      '#15803d', '#166534', '#14532d', '#065f46'
     ];
+    const name = `${firstname}${lastname}`;
     const index = name.charCodeAt(0) % colors.length;
     return colors[index];
   };
 
-  const departments = [
-    'Engineering',
-    'Marketing',
-    'Sales',
-    'HR',
-    'Finance',
-    'Operations',
-    'Design',
-    'Product',
-    'Customer Support'
+  const jobTitles = [
+    'Software Engineer',
+    'Senior Software Engineer',
+    'Frontend Developer',
+    'Backend Developer',
+    'Full Stack Developer',
+    'DevOps Engineer',
+    'Data Scientist',
+    'Product Manager',
+    'Project Manager',
+    'UI/UX Designer',
+    'Marketing Manager',
+    'Sales Representative',
+    'HR Specialist',
+    'Financial Analyst',
+    'Customer Support',
+    'Quality Assurance',
+    'Business Analyst',
+    'System Administrator'
   ];
 
   return (
@@ -285,9 +350,9 @@ const EmployeeModal: React.FC<EmployeeModalProps> = ({
           {viewOnly && (
             <>
               <ViewOnlyBadge>👁️ View Only Mode</ViewOnlyBadge>
-              {formData.name && (
-                <Avatar bgColor={getAvatarColor(formData.name)}>
-                  {formData.name.split(' ').map(n => n[0]).join('').toUpperCase()}
+              {formData.firstname && formData.lastname && (
+                <Avatar bgColor={getAvatarColor(formData.firstname, formData.lastname)}>
+                  {`${formData.firstname[0]}${formData.lastname[0]}`.toUpperCase()}
                 </Avatar>
               )}
             </>
@@ -296,38 +361,40 @@ const EmployeeModal: React.FC<EmployeeModalProps> = ({
           <Form onSubmit={handleSubmit}>
             <FormRow>
               <FormGroup>
-                <Label>Full Name *</Label>
+                <Label>First Name *</Label>
                 <Input
                   type="text"
-                  name="name"
-                  value={formData.name}
+                  name="firstname"
+                  value={formData.firstname}
                   onChange={handleInputChange}
                   required
                   readOnly={viewOnly}
                   disabled={viewOnly}
+                  placeholder="Enter first name"
                 />
               </FormGroup>
               <FormGroup>
-                <Label>Email Address *</Label>
+                <Label>Last Name *</Label>
                 <Input
-                  type="email"
-                  name="email"
-                  value={formData.email}
+                  type="text"
+                  name="lastname"
+                  value={formData.lastname}
                   onChange={handleInputChange}
                   required
                   readOnly={viewOnly}
                   disabled={viewOnly}
+                  placeholder="Enter last name"
                 />
               </FormGroup>
             </FormRow>
 
             <FormRow>
               <FormGroup>
-                <Label>Position *</Label>
+                <Label>Date of Birth *</Label>
                 <Input
-                  type="text"
-                  name="position"
-                  value={formData.position}
+                  type="date"
+                  name="dob"
+                  value={formData.dob}
                   onChange={handleInputChange}
                   required
                   readOnly={viewOnly}
@@ -335,61 +402,22 @@ const EmployeeModal: React.FC<EmployeeModalProps> = ({
                 />
               </FormGroup>
               <FormGroup>
-                <Label>Department *</Label>
+                <Label>Job Title *</Label>
                 <Select
-                  name="department"
-                  value={formData.department}
+                  name="title"
+                  value={formData.title}
                   onChange={handleInputChange}
                   required
                   readOnly={viewOnly}
                   disabled={viewOnly}
                 >
-                  <option value="">Select Department</option>
-                  {departments.map(dept => (
-                    <option key={dept} value={dept}>{dept}</option>
+                  <option value="">Select Job Title</option>
+                  {jobTitles.map(title => (
+                    <option key={title} value={title}>{title}</option>
                   ))}
                 </Select>
               </FormGroup>
             </FormRow>
-
-            <FormRow>
-              <FormGroup>
-                <Label>Phone Number</Label>
-                <Input
-                  type="tel"
-                  name="phone"
-                  value={formData.phone}
-                  onChange={handleInputChange}
-                  readOnly={viewOnly}
-                  disabled={viewOnly}
-                />
-              </FormGroup>
-              <FormGroup>
-                <Label>Salary</Label>
-                <Input
-                  type="number"
-                  name="salary"
-                  value={formData.salary}
-                  onChange={handleInputChange}
-                  min="0"
-                  step="1000"
-                  readOnly={viewOnly}
-                  disabled={viewOnly}
-                />
-              </FormGroup>
-            </FormRow>
-
-            <FormGroup>
-              <Label>Hire Date</Label>
-              <Input
-                type="date"
-                name="hireDate"
-                value={formData.hireDate}
-                onChange={handleInputChange}
-                readOnly={viewOnly}
-                disabled={viewOnly}
-              />
-            </FormGroup>
 
             <ButtonGroup>
               <Button type="button" variant="secondary" onClick={onClose}>

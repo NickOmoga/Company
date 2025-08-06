@@ -1,7 +1,7 @@
 {
-  "name": "employee-management-system",
+  "name": "staffnet",
   "version": "1.0.0",
-  "description": "Full-stack employee management system with React, Node.js, and SQL",
+  "description": "StaffNet - Modern employee management system with React, Node.js, and SQL",
   "scripts": {
     "dev": "concurrently \"npm run server\" \"npm run client\"",
     "server": "cd backend && npm run dev",

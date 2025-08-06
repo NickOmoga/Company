@@ -34,6 +34,15 @@ const pulse = keyframes`
   50% { transform: scale(1.05); }
 `;
 
+const shimmer = keyframes`
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+`;
+
 const DashboardContainer = styled.div`
   min-height: 100vh;
   background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 50%, #bbf7d0 100%);
@@ -65,15 +74,50 @@ const Header = styled.div`
   animation: ${slideIn} 0.6s ease-out;
 `;
 
+const LogoContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 16px;
+`;
+
 const Logo = styled.h1`
   color: #166534;
-  font-size: 1.8rem;
-  font-weight: 700;
+  font-size: 2.2rem;
+  font-weight: 800;
   margin: 0;
-  background: linear-gradient(135deg, #166534 0%, #22c55e 100%);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #166534 0%, #22c55e 50%, #16a34a 100%);
+  background-size: 200% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  animation: ${shimmer} 3s ease-in-out infinite;
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+    border-radius: 1px;
+    opacity: 0.7;
+  }
+`;
+
+const LogoBadge = styled.div`
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  box-shadow: 0 2px 4px rgba(34, 197, 94, 0.2);
 `;
 
 const UserInfo = styled.div`
@@ -404,7 +448,10 @@ const Dashboard: React.FC = () => {
     return (
       <DashboardContainer>
         <Header>
-          <Logo>Employee Management</Logo>
+          <LogoContainer>
+            <Logo>StaffNet</Logo>
+            <LogoBadge>Pro</LogoBadge>
+          </LogoContainer>
           <UserInfo>
             <UserName>Welcome, {user?.username}</UserName>
             <LogoutButton onClick={handleLogout}>Logout</LogoutButton>
@@ -423,7 +470,10 @@ const Dashboard: React.FC = () => {
   return (
     <DashboardContainer>
       <Header>
-        <Logo>Employee Management</Logo>
+        <LogoContainer>
+          <Logo>StaffNet</Logo>
+          <LogoBadge>Pro</LogoBadge>
+        </LogoContainer>
         <UserInfo>
           <UserName>Welcome, {user?.username}</UserName>
           <LogoutButton onClick={handleLogout}>Logout</LogoutButton>

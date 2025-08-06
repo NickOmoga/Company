@@ -1,16 +1,17 @@
-# Employee Management System
+# StaffNet
 
-A full-stack employee management system built with React, Node.js, Express, SQLite, and MockAPI.io integration.
+A modern, full-stack employee management system built with React, Node.js, Express, SQLite, and MockAPI.io integration.
 
 ## Features
 
 - **User Authentication**: Secure login/register with JWT tokens
 - **Employee Management**: Complete CRUD operations for employee records
-- **Modern UI**: Beautiful, responsive interface with styled components
+- **Modern UI**: Beautiful, responsive interface with white and light green color scheme
 - **Real-time Notifications**: Success/error notifications for all operations
 - **Search & Filter**: Advanced search functionality across employee data
 - **Dashboard Analytics**: Overview statistics and insights
 - **MockAPI Integration**: Seamless integration with MockAPI.io for employee data
+- **Smooth Animations**: Professional animations and transitions throughout the app
 
 ## Tech Stack
 
@@ -41,7 +42,7 @@ A full-stack employee management system built with React, Node.js, Express, SQLi
 ```bash
 # Clone the repository
 git clone <repository-url>
-cd employee-management-system
+cd staffnet
 
 # Install root dependencies
 npm install
@@ -57,44 +58,15 @@ npm install
 
 ### 2. MockAPI.io Configuration
 
-1. Create an account at [MockAPI.io](https://mockapi.io/)
-2. Create a new project
-3. Create a resource called "employees" with the following schema:
+The system is pre-configured to work with MockAPI.io using these fields:
+- `firstname` (string) - Employee's first name
+- `lastname` (string) - Employee's last name  
+- `dob` (string/date) - Date of birth
+- `title` (string) - Job title/position
 
-```json
-{
-  "name": "string",
-  "email": "string", 
-  "position": "string",
-  "department": "string",
-  "salary": "number",
-  "phone": "string",
-  "hireDate": "string"
-}
-```
+Your MockAPI URL is already configured in the backend.
 
-4. Note your project URL (e.g., `https://mockapi.io/projects/YOUR_PROJECT_ID`)
-
-### 3. Environment Configuration
-
-#### Backend Configuration (`backend/.env`)
-```env
-PORT=5000
-JWT_SECRET=your_jwt_secret_key_here_change_in_production
-NODE_ENV=development
-DB_PATH=./database/users.db
-
-# MockAPI.io Configuration (REQUIRED - UPDATE THESE VALUES)
-MOCKAPI_BASE_URL=https://mockapi.io/projects/YOUR_PROJECT_ID
-MOCKAPI_EMPLOYEES_ENDPOINT=/employees
-```
-
-#### Frontend Configuration (`frontend/.env`)
-```env
-REACT_APP_API_URL=http://localhost:5000/api
-```
-
-### 4. Initialize Database
+### 3. Initialize Database
 
 ```bash
 # From the backend directory
@@ -102,7 +74,7 @@ cd backend
 npm run init-db
 ```
 
-### 5. Start the Application
+### 4. Start the Application
 
 #### Option 1: Start Both Services Simultaneously (Recommended)
 ```bash
@@ -154,33 +126,49 @@ The application will be available at:
 
 ### 2. Employee Management
 Once logged in, you can:
-- **View Employees**: Browse all employees in a styled table
-- **Search**: Use the search bar to filter employees by name, email, department, or position
+- **View Employees**: Browse all employees in a styled table with smooth animations
+- **Search**: Use the search bar to filter employees by name, job title, or ID
 - **Add Employee**: Click "Add Employee" to create new records
 - **Edit Employee**: Click the edit button on any employee row
 - **View Details**: Click "View" to see detailed employee information
 - **Delete Employee**: Click delete (with confirmation prompt)
 
 ### 3. Dashboard Features
-- **Statistics**: View total employees, departments, and positions
+- **Statistics**: View total employees, job titles, and search results
 - **Search**: Real-time search across all employee fields
 - **Responsive Design**: Works on desktop, tablet, and mobile devices
+- **Beautiful Animations**: Smooth transitions and hover effects
+
+## Design Features
+
+### Color Scheme
+- **Primary Colors**: Light green gradients (#22c55e, #16a34a, #166534)
+- **Backgrounds**: Clean white with light green tints
+- **Accents**: Professional green gradients throughout
+
+### Typography
+- **StaffNet Logo**: Custom styled with shimmer animation and gradient text
+- **Modern Fonts**: Inter font family for clean, professional look
+- **Consistent Hierarchy**: Clear typography scale throughout the app
+
+### Animations
+- **Smooth Transitions**: Fade-in effects and hover animations
+- **Loading States**: Professional spinners and skeleton loading
+- **Interactive Elements**: Button hover effects and micro-interactions
+- **Staggered Animations**: Table rows animate in with delays
 
 ## MockAPI.io Integration Details
 
-The system uses MockAPI.io as the backend for employee data. Your MockAPI should have:
+The system uses MockAPI.io as the backend for employee data with the following schema:
 
 ### Employee Schema
 ```json
 {
   "id": "1",
-  "name": "John Doe",
-  "email": "john.doe@company.com",
-  "position": "Software Engineer",
-  "department": "Engineering",
-  "salary": 75000,
-  "phone": "+1-555-0123",
-  "hireDate": "2023-01-15"
+  "firstname": "John",
+  "lastname": "Doe",
+  "dob": "1990-01-15",
+  "title": "Software Engineer"
 }
 ```
 
@@ -197,7 +185,7 @@ The system uses MockAPI.io as the backend for employee data. Your MockAPI should
 
 1. **Backend won't start**: Check if port 5000 is available
 2. **Frontend can't connect**: Verify REACT_APP_API_URL in frontend/.env
-3. **MockAPI errors**: Ensure your MockAPI_BASE_URL is correct and includes the full project URL
+3. **MockAPI errors**: Check your internet connection
 4. **Database errors**: Run `npm run init-db` from the backend directory
 5. **Authentication issues**: Clear browser localStorage and try again
 
@@ -217,7 +205,7 @@ If you need to change ports:
 
 ### Project Structure
 ```
-employee-management-system/
+staffnet/
 ├── backend/
 │   ├── controllers/
 │   ├── middleware/

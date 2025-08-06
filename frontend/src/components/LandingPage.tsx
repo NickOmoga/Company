@@ -30,6 +30,15 @@ const float = keyframes`
   50% { transform: translateY(-10px); }
 `;
 
+const shimmer = keyframes`
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+`;
+
 const LandingContainer = styled.div`
   min-height: 100vh;
   background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 50%, #bbf7d0 100%);
@@ -81,13 +90,31 @@ const ContentCard = styled.div`
 
 const Title = styled.h1`
   color: #166534;
-  margin-bottom: 16px;
-  font-size: 2.5rem;
-  font-weight: 700;
-  background: linear-gradient(135deg, #166534 0%, #22c55e 100%);
+  margin-bottom: 8px;
+  font-size: 3.2rem;
+  font-weight: 800;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #166534 0%, #22c55e 50%, #16a34a 100%);
+  background-size: 200% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  animation: ${shimmer} 3s ease-in-out infinite;
+  text-shadow: 0 4px 8px rgba(34, 197, 94, 0.1);
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+    border-radius: 2px;
+  }
 `;
 
 const Subtitle = styled.p`
@@ -95,6 +122,7 @@ const Subtitle = styled.p`
   margin-bottom: 40px;
   font-size: 1.1rem;
   line-height: 1.6;
+  margin-top: 20px;
 `;
 
 const Button = styled.button`
@@ -255,7 +283,7 @@ const CloseButton = styled.button`
   
   &:hover {
     color: white;
-    transform: scale(1.1);
+    transform: scale(1.1) rotate(90deg);
   }
 `;
 
@@ -289,7 +317,7 @@ const LandingPage: React.FC = () => {
       if (isLogin) {
         success = await login(formData.username, formData.password);
         if (success) {
-          showNotification('Welcome back! Login successful 🎉', 'success');
+          showNotification('Welcome back to StaffNet! Login successful 🎉', 'success');
           setShowModal(false);
         } else {
           showNotification('Invalid credentials. Please try again.', 'error');
@@ -302,7 +330,7 @@ const LandingPage: React.FC = () => {
         }
         success = await register(formData.username, formData.email, formData.password);
         if (success) {
-          showNotification('Registration successful! Welcome aboard! 🚀', 'success');
+          showNotification('Welcome to StaffNet! Registration successful! 🚀', 'success');
           setShowModal(false);
         } else {
           showNotification('Registration failed. Please try again.', 'error');
@@ -336,7 +364,7 @@ const LandingPage: React.FC = () => {
   return (
     <LandingContainer>
       <ContentCard>
-        <Title>Employee Management System</Title>
+        <Title>StaffNet</Title>
         <Subtitle>
           Streamline your workforce management with our comprehensive employee management solution. 
           Track, manage, and organize your team efficiently with modern tools and beautiful interface.
